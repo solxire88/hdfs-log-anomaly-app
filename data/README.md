@@ -1,6 +1,6 @@
 # Data
 
-This directory is intentionally empty except for `.gitkeep` files. Data is not committed.
+This directory holds local working data. Contents are gitignored; only `.gitkeep` files and this README are tracked.
 
 | Folder | Purpose | Tracked |
 |---|---|---|
@@ -8,6 +8,14 @@ This directory is intentionally empty except for `.gitkeep` files. Data is not c
 | `interim/` | Intermediate outputs from cleaning or parsing. | No |
 | `processed/` | Model-ready tables or feature matrices. | No |
 | `samples/` | Small, non-sensitive examples for tests and demos. | No |
+
+Download the HDFS dataset used by this project:
+
+```bash
+bash scripts/download_data.sh
+```
+
+See the root [`README.md`](../README.md) for the dataset links and expected file sizes.
 
 Conventions:
 
