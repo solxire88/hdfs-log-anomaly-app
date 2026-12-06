@@ -134,6 +134,22 @@ make lint          # Ruff
 make build         # frontend production build
 ```
 
+## Notebooks
+
+Three starter notebooks outline the analysis workflow. They contain only a title and a task list; add code as you work through them.
+
+1. `01_data_audit.ipynb` — inspect labels, block sizes, and event anomaly rates.
+2. `02_feature_engineering.ipynb` — build and save the model-ready feature table.
+3. `03_modeling.ipynb` — train a baseline and a supervised model, then export it.
+
+Start Jupyter from the repo root:
+
+```bash
+jupyter lab notebooks
+```
+
+Move stable logic into `scripts/` or `app/backend/` once it stops changing.
+
 ## API
 
 ### `GET /api/health`

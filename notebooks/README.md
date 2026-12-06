@@ -1,11 +1,16 @@
 # Notebooks
 
-Exploration and model training notebooks live here.
+Starter notebooks for the analysis workflow. Each one currently contains a title and a task list; add code as you work.
+
+| Notebook | Purpose |
+|---|---|
+| `01_data_audit.ipynb` | Inspect labels, block sizes, and event anomaly rates. |
+| `02_feature_engineering.ipynb` | Build and save the model-ready feature table. |
+| `03_modeling.ipynb` | Train, evaluate, and export a baseline detector. |
 
 Conventions:
 
-- Prefix with a two-digit stage number, for example `01_explore.ipynb`, `02_features.ipynb`.
-- Keep notebooks runnable from top to bottom. Avoid relying on cells executed out of order.
-- Do not commit large outputs or data files.
-- Move stable, reusable logic into `app/backend/` or `scripts/`; notebooks should call that code rather than duplicate it.
-- Store generated artifacts under `data/processed/` or `models/`, not beside the notebook.
+- Keep notebooks runnable from top to bottom.
+- Clear outputs before committing.
+- Store generated artifacts under `data/processed/` or `models/`.
+- Move stable logic into `scripts/` or `app/backend/`.
