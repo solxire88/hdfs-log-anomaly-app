@@ -136,11 +136,13 @@ make build         # frontend production build
 
 ## Notebooks
 
-Three starter notebooks outline the analysis workflow. They contain only a title and a task list; add code as you work through them.
+Five starter notebooks outline the analysis workflow. They contain only a title and a task list; add code as you work through them.
 
-1. `01_data_audit.ipynb` — inspect labels, block sizes, and event anomaly rates.
-2. `02_feature_engineering.ipynb` — build and save the model-ready feature table.
-3. `03_modeling.ipynb` — train a baseline and a supervised model, then export it.
+1. `01_load_data.ipynb` — load files, verify block IDs, normalize labels.
+2. `02_eda.ipynb` — inspect class balance, block shape, and event signals.
+3. `03_train_test_split.ipynb` — create an 80/20 stratified holdout split.
+4. `04_modelling.ipynb` — compare unsupervised and semi-supervised Isolation Forests.
+5. `05_final_model.ipynb` — retrain, evaluate once, export the final artifact.
 
 Start Jupyter from the repo root:
 
@@ -148,7 +150,18 @@ Start Jupyter from the repo root:
 jupyter lab notebooks
 ```
 
+See [`notebooks/README.md`](notebooks/README.md) for the workflow, model input/output examples, and modeling rules.
+
 Move stable logic into `scripts/` or `app/backend/` once it stops changing.
+
+## Modeling approach
+
+The target is a **block-level anomaly detector**:
+
+- **Unsupervised** — fit on all training blocks without labels.
+- **Semi-supervised** — fit only on normal training blocks.
+
+Labels are used for the stratified split and evaluation, not for fitting the unsupervised model. `Type` is excluded because it encodes the anomaly label.
 
 ## API
 
